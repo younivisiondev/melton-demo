@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Guttery';
+  src: url('/fonts/guttery.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-handwritten: 'Guttery', cursive;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --color-accent-50: #fdf8ed;
+  --color-accent-100: #f9edce;
+  --color-accent-200: #f3da99;
+  --color-accent-300: #edc764;
+  --color-accent-400: #e5ba5e;
+  --color-accent-500: #d4a23b;
+  --color-accent-600: #b8832d;
+  --color-accent-700: #996427;
+  --color-accent-800: #7d5026;
+  --color-accent-900: #674223;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html {
+  scroll-behavior: smooth;
+}
