@@ -6,6 +6,7 @@ function App() {
   const [scrolled, setScrolled] = useState(false)
   const [openFaq, setOpenFaq] = useState(null)
   const iframeRef = useRef(null)
+  const chatWidgetRef = useRef(null)
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50)
@@ -15,16 +16,40 @@ function App() {
 
   useEffect(() => {
     const handleMessage = (e) => {
-      if (e.data && e.data.type === 'leadron-widget-resize') {
-        const f = document.getElementById('leadron-chat-widget')
-        if (f) {
-          const h = Math.max(e.data.height, 80)
-          f.style.height = (h > 100 ? Math.max(h, 720) : h) + 'px'
-        }
+      if (!e.data || e.data.type !== 'leadron-widget-resize') return
+
+      const nextHeight = Number(e.data.height)
+      if (!Number.isFinite(nextHeight)) return
+
+      const sourceWindow = e.source
+      const formIframe = iframeRef.current
+      const chatIframe = chatWidgetRef.current
+
+      // Route resize messages to the iframe that sent them.
+      if (formIframe && sourceWindow === formIframe.contentWindow) {
+        formIframe.style.height = `${Math.max(nextHeight, 200)}px`
+        return
+      }
+
+      if (chatIframe && sourceWindow === chatIframe.contentWindow) {
+        const h = Math.max(nextHeight, 80)
+        chatIframe.style.height = `${h > 100 ? Math.max(h, 720) : h}px`
       }
     }
     window.addEventListener('message', handleMessage)
     return () => window.removeEventListener('message', handleMessage)
+  }, [])
+
+  useEffect(() => {
+    const iframe = iframeRef.current
+    if (!iframe) return
+
+    const onLoad = () => {
+      iframe.contentWindow?.postMessage({ type: 'leadron-parent-ready' }, '*')
+    }
+
+    iframe.addEventListener('load', onLoad)
+    return () => iframe.removeEventListener('load', onLoad)
   }, [])
 
   useEffect(() => {
@@ -345,6 +370,7 @@ function App() {
       {/* Leadron Chat Widget */}
       <iframe
         id="leadron-chat-widget"
+        ref={chatWidgetRef}
         src="https://melton-aero.leadron.io/chat-widget/melton-aero-deaf68a1"
         style={{ position: 'fixed', bottom: 0, right: 0, width: 420, height: 80, border: 'none', zIndex: 9999, background: 'transparent' }}
         allow="microphone"
