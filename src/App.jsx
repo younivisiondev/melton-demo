@@ -95,8 +95,8 @@ function App() {
               <a href="#how-it-works" onClick={(e) => scrollTo(e, '#how-it-works')} className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">How It Works</a>
               <a href="#practice-areas" onClick={(e) => scrollTo(e, '#practice-areas')} className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Practice Areas</a>
               <a href="#about" onClick={(e) => scrollTo(e, '#about')} className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">About</a>
-              <a href="https://melton-aero.ldrn.io/marketer" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">For Clients</a>
-              <a href="https://melton-aero.ldrn.io/partner" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 px-4 py-2 rounded-md transition-colors">For Attorneys</a>
+              <a href="https://app.meltonassociates.com/marketer" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">For Clients</a>
+              <a href="https://app.meltonassociates.com/partner" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 px-4 py-2 rounded-md transition-colors">For Attorneys</a>
             </div>
             <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden p-2 text-slate-600">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" /></svg>
@@ -107,8 +107,8 @@ function App() {
               <a href="#how-it-works" onClick={(e) => scrollTo(e, '#how-it-works')} className="text-sm text-slate-600 hover:text-slate-900 transition-colors">How It Works</a>
               <a href="#practice-areas" onClick={(e) => scrollTo(e, '#practice-areas')} className="text-sm text-slate-600 hover:text-slate-900 transition-colors">Practice Areas</a>
               <a href="#about" onClick={(e) => scrollTo(e, '#about')} className="text-sm text-slate-600 hover:text-slate-900 transition-colors">About</a>
-              <a href="https://melton-aero.ldrn.io/marketer" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">For Clients</a>
-              <a href="https://melton-aero.ldrn.io/partner" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-white bg-slate-900 px-4 py-2 rounded-md text-center">For Attorneys</a>
+              <a href="https://app.meltonassociates.com/marketer" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">For Clients</a>
+              <a href="https://app.meltonassociates.com/partner" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-white bg-slate-900 px-4 py-2 rounded-md text-center">For Attorneys</a>
             </div>
           )}
         </div>
